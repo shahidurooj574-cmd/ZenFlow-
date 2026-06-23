@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="zen">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZenFlow // Your Personal Focus Haven</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="An interactive mindfulness dashboard to enhance productivity. Features a synthesized audio ambient board, Pomodoro timer, and a dynamic focus log.">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="glass-bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <main class="dashboard-wrapper">
+    <!-- Header Section -->
+    <header class="main-header">
+      <div class="brand">
+        <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12c0-2.25.742-4.327 2-6"/>
+          <path d="M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/>
+          <path d="M12 2v8"/>
+          <path d="M4.93 4.93l4.24 4.24"/>
+        </svg>
+        <div class="brand-text">
+          <h1>ZenFlow</h1>
+          <span class="subheading">Interactive Focus Space</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <!-- Live Clock -->
+        <div id="live-clock" class="live-clock" aria-label="Current local time">--:--:-- PM</div>
+        <!-- Theme Selector Toggle -->
+        <div class="theme-picker" role="radiogroup" aria-label="Theme Selection">
+          <button class="theme-btn active" data-theme-val="zen" aria-checked="true" role="radio" id="theme-zen" title="Zen Slate Dark">
+            <span class="theme-dot zen-dot"></span>
+            <span class="theme-lbl">Slate</span>
+          </button>
+          <button class="theme-btn" data-theme-val="forest" aria-checked="false" role="radio" id="theme-forest" title="Forest Mist">
+            <span class="theme-dot forest-dot"></span>
+            <span class="theme-lbl">Forest</span>
+          </button>
+          <button class="theme-btn" data-theme-val="ocean" aria-checked="false" role="radio" id="theme-ocean" title="Ocean Calm">
+            <span class="theme-dot ocean-dot"></span>
+            <span class="theme-lbl">Ocean</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <!-- Main Grid Dashboard -->
+    <div class="grid-layout">
+      
+      <!-- Left Column: Procedural Soundboard -->
+      <section class="card glass soundboard-card" id="soundboard-section">
+        <div class="card-header">
+          <svg class="header-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+          <h2>Focus Soundscape</h2>
+        </div>
+        <p class="section-desc">Procedurally generated soothing tones to drown out background noise. Combine sounds to customize your vibe.</p>
+        
+        <div class="sounds-list">
+          <!-- Sound Item: Rain -->
+          <div class="sound-row" id="sound-row-rain">
+            <button class="sound-toggle-btn" id="btn-rain" aria-label="Toggle Summer Rain sound" aria-pressed="false">
+              <div class="sound-info">
+                <svg class="sound-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="16" y1="13" x2="16" y2="21"></line>
+                  <line x1="8" y1="13" x2="8" y2="21"></line>
+                  <line x1="12" y1="15" x2="12" y2="23"></line>
+                  <path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"></path>
+                </svg>
+                <div class="sound-meta">
+                  <span class="sound-name">Summer Rain</span>
+                  <span class="sound-state-label">Off</span>
+                </div>
+              </div>
+              <div class="active-indicator"></div>
+            </button>
+            <div class="volume-container">
+              <label for="vol-rain" class="sr-only">Rain Volume</label>
+              <input type="range" id="vol-rain" class="volume-slider" min="0" max="1" step="0.05" value="0.5" disabled aria-label="Summer Rain volume control">
+            </div>
+          </div>
+          <!-- Sound Item: Ocean -->
+          <div class="sound-row" id="sound-row-ocean">
+            <button class="sound-toggle-btn" id="btn-ocean" aria-label="Toggle Ocean Waves sound" aria-pressed="false">
+              <div class="sound-info">
+                <svg class="sound-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 6c.6 0 1.2-.2 1.6-.6L5.8 3.2c.4-.4 1-.6 1.6-.6s1.2.2 1.6.6l2.2 2.2c.4.4 1 .6 1.6.6s1.2-.2 1.6-.6l2.2-2.2c.4-.4 1-.6 1.6-.6s1.2.2 1.6.6l2.2 2.2c.4.4 1 .6 1.6.6"></path>
+                  <path d="M2 12c.6 0 1.2-.2 1.6-.6l2.2-2.2c.4-.4 1-.6 1.6-.6s1.2.2 1.6.6l2.2 2.2c.4.4 1 .6 1.6.6s1.2-.2 1.6-.6l2.2-2.2c.4-.4 1-.6 1.6-.6s1.2.2 1.6.6l2.2 2.2c.4.4 1 .6 1.6.6"></path>
+                  <path d="M2 18c.6 0 1.2-.2 1.6-.6l2.2-2.2c.4-.4 1-.6 1.6-.6s1.2.2 1.6.6l2.2 2.2c.4.4 1 .6 1.6.6s1.2-.2 1.6-.6l2.2-2.2c.4-.4 1-.6 1.6-.6s1.2.2 1.6.6l2.2 2.2c.4.4 1 .6 1.6.6"></path>
+                </svg>
+                <div class="sound-meta">
+                  <span class="sound-name">Ocean Waves</span>
+                  <span class="sound-state-label">Off</span>
+                </div>
+              </div>
+              <div class="active-indicator"></div>
+            </button>
+            <div class="volume-container">
+              <label for="vol-ocean" class="sr-only">Ocean Volume</label>
+              <input type="range" id="vol-ocean" class="volume-slider" min="0" max="1" step="0.05" value="0.5" disabled aria-label="Ocean Waves volume control">
+            </div>
+          </div>
+          <!-- Sound Item: Forest Wind -->
+          <div class="sound-row" id="sound-row-wind">
+            <button class="sound-toggle-btn" id="btn-wind" aria-label="Toggle Forest Wind sound" aria-pressed="false">
+              <div class="sound-info">
+                <svg class="sound-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path>
+                </svg>
+                <div class="sound-meta">
+                  <span class="sound-name">Deep Wind</span>
+                  <span class="sound-state-label">Off</span>
+                </div>
+              </div>
+              <div class="active-indicator"></div>
+            </button>
+            <div class="volume-container">
+              <label for="vol-wind" class="sr-only">Wind Volume</label>
+              <input type="range" id="vol-wind" class="volume-slider" min="0" max="1" step="0.05" value="0.5" disabled aria-label="Forest Wind volume control">
+            </div>
+          </div>
+          <!-- Sound Item: Cafe / Brown Noise -->
+          <div class="sound-row" id="sound-row-cafe">
+            <button class="sound-toggle-btn" id="btn-cafe" aria-label="Toggle Cozy Hearth sound" aria-pressed="false">
+              <div class="sound-info">
+                <svg class="sound-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                  <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                  <line x1="6" y1="1" x2="6" y2="4"></line>
+                  <line x1="10" y1="1" x2="10" y2="4"></line>
+                  <line x1="14" y1="1" x2="14" y2="4"></line>
+                </svg>
+                <div class="sound-meta">
+                  <span class="sound-name">Cozy Hearth</span>
+                  <span class="sound-state-label">Off</span>
+                </div>
+              </div>
+              <div class="active-indicator"></div>
+            </button>
+            <div class="volume-container">
+              <label for="vol-cafe" class="sr-only">Hearth Volume</label>
+              <input type="range" id="vol-cafe" class="volume-slider" min="0" max="1" step="0.05" value="0.5" disabled aria-label="Cozy Hearth volume control">
+            </div>
+          </div>
+        </div>
+        <div class="audio-notice-alert" id="audio-context-init-alert">
+          <svg class="alert-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <span>Note: Click sound buttons to activate dynamic synthesizer loop.</span>
+        </div>
+      </section>
+      <!-- Center Column: circular Pomodoro Timer -->
+      <section class="card glass timer-card" id="timer-section">
+        <div class="card-header">
+          <svg class="header-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <h2>Interval Focus</h2>
+        </div>
+        <div class="timer-mode-selector">
+          <button class="timer-mode-btn active" data-mode="work" id="mode-work">Focus</button>
+          <button class="timer-mode-btn" data-mode="short-break" id="mode-short">Short Break</button>
+          <button class="timer-mode-btn" data-mode="long-break" id="mode-long">Long Break</button>
+        </div>
+        <!-- Timer Circle Visualization -->
+        <div class="timer-visual-container">
+          <svg class="timer-circle-svg" viewBox="0 0 220 220">
+            <!-- Background circle track -->
+            <circle class="circle-track" cx="110" cy="110" r="95"></circle>
+            <!-- Foreground progress circle -->
+            <circle class="circle-progress" id="timer-progress" cx="110" cy="110" r="95" transform="rotate(-90 110 110)"></circle>
+          </svg>
+          <div class="timer-time-display" id="time-display">25:00</div>
+          <span class="timer-state-subtitle" id="timer-state-label">Tap start to begin</span>
+        </div>
+        <!-- Controls -->
+        <div class="timer-controls">
+          <button class="control-btn secondary-btn" id="btn-timer-settings" aria-label="Open Timer Settings" title="Configure session durations">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+          
+          <button class="control-btn primary-btn" id="btn-timer-play" aria-label="Start Timer">
+            <svg class="icon-play" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <svg class="icon-pause hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="6" y="4" width="4" height="16"></rect>
+              <rect x="14" y="4" width="4" height="16"></rect>
+            </svg>
+          </button>
+          <button class="control-btn secondary-btn" id="btn-timer-reset" aria-label="Reset Timer" title="Reset current session">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+            </svg>
+          </button>
+        </div>
+        <!-- Custom Settings Drawer panel inside the card -->
+        <div class="timer-settings-drawer hidden" id="timer-settings-drawer">
+          <h3>Session Settings (min)</h3>
+          <div class="settings-inputs-grid">
+            <div class="setting-input-wrapper">
+              <label for="input-work">Focus</label>
+              <input type="number" id="input-work" min="1" max="90" value="25">
+            </div>
+            <div class="setting-input-wrapper">
+              <label for="input-short">Short Break</label>
+              <input type="number" id="input-short" min="1" max="30" value="5">
+            </div>
+            <div class="setting-input-wrapper">
+              <label for="input-long">Long Break</label>
+              <input type="number" id="input-long" min="1" max="60" value="15">
+            </div>
+          </div>
+          <button class="apply-settings-btn" id="btn-apply-settings">Apply Settings</button>
+        </div>
+      </section>
+      <!-- Right Column: Interactive Focus log & Task list -->
+      <section class="card glass journal-card" id="journal-section">
+        <div class="card-header">
+          <svg class="header-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+          <h2>Zen Focus Log</h2>
+        </div>
+        <p class="section-desc">Record your current task, set your intention, and cross them off as you reach your milestones.</p>
+        <!-- New log input form -->
+        <form class="journal-form" id="journal-form" autocomplete="off">
+          <div class="input-row">
+            <input type="text" id="task-input" placeholder="What are you working on?" required aria-label="New Task text description">
+          </div>
+          <div class="meta-row">
+            <div class="tag-selector-wrapper">
+              <span class="meta-label">Tag:</span>
+              <div class="tag-options">
+                <input type="radio" name="task-tag" id="tag-work" value="Work" checked>
+                <label for="tag-work" class="tag-chip work-chip">
+    <svg class="tag-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="2" y="4" width="20" height="14" rx="2"></rect>
+        <path d="M8 20h8"></path>
+    </svg>
+    Work
+</label>
+
+<label for="tag-creative" class="tag-chip creative-chip">
+    <svg class="tag-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 2a10 10 0 1 0 10 10c0-1.1-.9-2-2-2h-2a2 2 0 0 1-2-2 2 2 0 0 1 2-2h1a3 3 0 0 0 3-3"></path>
+        <circle cx="7.5" cy="10.5" r="1"></circle>
+        <circle cx="12" cy="7.5" r="1"></circle>
+        <circle cx="16.5" cy="10.5" r="1"></circle>
+    </svg>
+    Creative
+</label>
+
+<label for="tag-study" class="tag-chip study-chip">
+    <svg class="tag-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M2 5l10-3 10 3-10 3-10-3z"></path>
+        <path d="M2 5v6l10 3 10-3V5"></path>
+        <path d="M12 14v8"></path>
+    </svg>
+    Study
+</label>
+
+<label for="tag-zen" class="tag-chip zen-chip">
+    <svg class="tag-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 2C8 6 6 9 6 13a6 6 0 0 0 12 0c0-4-2-7-6-11z"></path>
+    </svg>
+    Zen
+</label>
+              </div>
+            </div>
+            <button type="submit" class="add-task-btn" id="btn-add-task" aria-label="Add Task to Log">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+          </div>
+        </form>
+        <!-- Empty state placeholder -->
+        <div class="empty-state" id="journal-empty-state">
+          <p>No active logs. Intend your focus above.</p>
+        </div>
+        <!-- Task List Container -->
+        <ul class="task-list" id="task-list-ul" aria-live="polite">
+          <!-- Dynamically populated via JS -->
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer class="main-footer">
+    <p>ZenFlow Focus Space &copy; 2026. Made with premium HTML/CSS & procedural Web Audio.</p>
+  </footer>
+  <!-- App Script -->
+  <script src="app.js"></script>
+</body>
+</html>
